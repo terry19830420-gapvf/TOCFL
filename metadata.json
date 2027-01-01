@@ -1,0 +1,6 @@
+{
+  "name": "TOCFL 華語通",
+  "description": "專為越南學習者設計的台灣 TOCFL (A1–C2) 正體中文與越南文雙語學習 App，包含分級單字、文法課程與模擬試題。 / Ứng dụng luyện thi TOCFL (A1–C2) song ngữ Trung Phồn Thể - Việt.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

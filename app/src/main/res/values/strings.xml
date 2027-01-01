@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">TOCFL 華語通</string>
+    <string name="app_subtitle">台灣華語文能力測驗 • Luyện thi tiếng Trung phồn thể Đài Loan</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_learn">學習\nHọc</string>
+    <string name="nav_flashcards">字卡\nThẻ từ</string>
+    <string name="nav_mock_exam">模考\nThi thử</string>
+    <string name="nav_progress">進度\nTiến độ</string>
+
+    <string name="nav_learn_short">學習</string>
+    <string name="nav_flashcards_short">字卡</string>
+    <string name="nav_mock_exam_short">模考</string>
+    <string name="nav_progress_short">進度</string>
+
+    <!-- Common labels -->
+    <string name="back_cd">返回 / Quay lại</string>
+    <string name="speak_cd">朗讀發音 / Nghe phát âm</string>
+    <string name="bookmark_cd">收藏 / Lưu từ</string>
+    <string name="mastered_cd">已熟記 / Đã thuộc</string>
+    <string name="continue_learning">繼續學習 • Học tiếp</string>
+    <string name="start_lesson">開始課程 • Bắt đầu</string>
+    <string name="review_lesson">複習課程 • Ôn tập</string>
+    <string name="completed_label">已完成 • Hoàn thành</string>
+    <string name="local_storage_notice">學習進度與成績僅儲存在此裝置上 / Tiến độ và điểm thi được lưu cục bộ trên thiết bị này.</string>
+
+    <!-- Tabs -->
+    <string name="tab_vocab">單字\nTừ vựng</string>
+    <string name="tab_grammar">文法\nNgữ pháp</string>
+    <string name="tab_quiz">測驗\nLuyện tập</string>
+
+    <!-- Accessibility / descriptions -->
+    <string name="hero_banner_cd">台灣華語學習橫幅 / Biểu ngữ học tiếng Trung Đài Loan</string>
+    <string name="mock_exam_banner_cd">模擬測驗橫幅 / Biểu ngữ thi thử TOCFL</string>
+    <string name="empty_state_cd">尚無紀錄插圖 / Hình minh họa chưa có dữ liệu</string>
+</resources>

@@ -1,0 +1,171 @@
+package com.example.data.curriculum
+
+import com.example.data.model.TocflLevel
+import com.example.data.model.VocabItem
+
+/**
+ * High-frequency SC-TOP TOCFL Band B (B1 & B2) vocabulary bank.
+ */
+object VocabBankB {
+
+    private data class Seed(
+        val word: String,
+        val pinyin: String,
+        val zhuyin: String,
+        val pos: String,
+        val meaningVi: String,
+        val noteZh: String,
+        val exampleZh: String,
+        val exampleVi: String
+    )
+
+    private fun buildItems(level: TocflLevel, prefix: String, rows: List<Seed>): List<VocabItem> =
+        rows.mapIndexed { idx, r ->
+            VocabItem(
+                id = "${prefix}_${idx + 1}",
+                level = level,
+                lessonId = "${level.code.lowercase()}_bank",
+                word = r.word,
+                pinyin = r.pinyin,
+                zhuyin = r.zhuyin,
+                partOfSpeech = r.pos,
+                meaningVi = r.meaningVi,
+                noteZh = r.noteZh,
+                exampleZh = r.exampleZh,
+                examplePinyin = r.pinyin,
+                exampleVi = r.exampleVi
+            )
+        }
+
+    val b1Words: List<VocabItem> = buildItems(
+        TocflLevel.B1, "vb_b1", listOf(
+            Seed("安排", "ānpái", "ㄢ ㄆㄞˊ", "動・名", "Sắp xếp / Lên lịch", "安排行程、安排時間。", "下週的參訪活動都已經安排好了。", "Chuyến tham quan tuần sau đã sắp xếp xong."),
+            Seed("參加", "cānjiā", "ㄘㄢ ㄐㄧㄚ", "動", "Tham gia", "參加比賽、參加活動。", "我想參加學校的華語演講比賽。", "Tôi muốn tham gia cuộc thi hùng biện tiếng Hoa."),
+            Seed("適合", "shìhé", "ㄕˋ ㄏㄜˊ", "動・形", "Phù hợp", "很適合你。", "這套教材非常適合初學者。", "Bộ giáo trình này rất phù hợp người mới học."),
+            Seed("選擇", "xuǎnzé", "ㄒㄩㄢˇ ㄗㄜˊ", "動・名", "Lựa chọn", "做出選擇。", "台灣的大學科系選擇非常多。", "Lựa chọn ngành học ở đại học Đài Loan rất đa dạng."),
+            Seed("比較", "bǐjiào", "ㄅㄧˇ ㄐㄧㄠˋ", "動・副", "So sánh / Tương đối", "比較方便。", "搭捷運比騎車比較安全一點。", "Đi MRT an toàn hơn đi xe máy một chút."),
+            Seed("差別", "chābié", "ㄔㄚ ㄅㄧㄝˊ", "名", "Sự khác biệt", "有很大差別。", "這兩個字的用法有什麼差別？", "Cách dùng hai từ này khác nhau chỗ nào?"),
+            Seed("影響", "yǐngxiǎng", "ㄧㄥˇ ㄒㄧㄤˇ", "動・名", "Ảnh hưởng", "造成影響。", "熬夜會影響隔天的工作效率。", "Thức khuya sẽ ảnh hưởng hiệu suất làm việc hôm sau."),
+            Seed("支持", "zhīchí", "ㄓ ㄔˊ", "動", "Ủng hộ", "支持你的決定。", "家人都很支持我來台灣留學。", "Gia đình đều rất ủng hộ tôi sang Đài Loan du học."),
+            Seed("反對", "fǎnduì", "ㄈㄢˇ ㄉㄨㄟˋ", "動", "Phản đối", "表示反對。", "大部分居民反對在這裡蓋工廠。", "Đa số cư dân phản đối xây nhà máy ở đây."),
+            Seed("建議", "jiànyì", "ㄐㄧㄢˋ ㄧˋ", "動・名", "Đề xuất / Góp ý", "提出建議。", "老師給了我很多實用的學習建議。", "Thầy giáo cho tôi nhiều góp ý học tập hữu ích."),
+            Seed("解決", "jiějué", "ㄐㄧㄝˇ ㄐㄩㄝˊ", "動", "Giải quyết", "解決問題。", "我們需要一起討論怎麼解決這個難題。", "Cần cùng nhau bàn cách giải quyết khó khăn này."),
+            Seed("討論", "tǎolùn", "ㄊㄠˇ ㄌㄨㄣˋ", "動・名", "Thảo luận", "小組討論。", "大家針對旅遊地點討論了半小時。", "Mọi người bàn về địa điểm du lịch mất nửa tiếng."),
+            Seed("解釋", "jiěshì", "ㄐㄧㄝˇ ㄕˋ", "動・名", "Giải thích", "解釋清楚。", "謝謝你用越語幫我解釋這個文法。", "Cảm ơn bạn dùng tiếng Việt giải thích ngữ pháp này."),
+            Seed("誤解", "wùjiě", "ㄨˋ ㄐㄧㄝˇ", "動・名", "Hiểu sai / Hiểu lầm", "造成誤解。", "文化不同有時容易造成誤解。", "Khác biệt văn hóa đôi khi dễ gây hiểu lầm."),
+            Seed("接受", "jiēshòu", "ㄐㄧㄝ ㄕㄡˋ", "動", "Chấp nhận / Tiếp nhận", "接受建議。", "他願意接受大家的意見。", "Anh ấy sẵn sàng tiếp nhận ý kiến mọi người."),
+            Seed("拒絕", "jùjué", "ㄐㄩˋ ㄐㄩㄝˊ", "動", "Từ chối", "禮貌拒絕。", "因為行程滿了，我只好拒絕邀約。", "Vì kín lịch nên tôi đành từ chối lời mời."),
+            Seed("允許", "yǔnxǔ", "ㄩㄣˇ ㄒㄩˇ", "動", "Cho phép", "不允許遲到。", "考場內不允許使用手機。", "Trong phòng thi không cho phép dùng điện thoại."),
+            Seed("懷疑", "huáiyí", "ㄏㄨㄞˊ ㄧˊ", "動", "Nghi ngờ", "別懷疑自己。", "我懷疑那封簡訊是詐騙。", "Tôi nghi tin nhắn kia là lừa đảo."),
+            Seed("信任", "xìnrèn", "ㄒㄧㄣˋ ㄖㄣˋ", "動・名", "Tin tưởng", "彼此信任。", "合作最重要是建立信任。", "Hợp tác quan trọng nhất là xây dựng lòng tin."),
+            Seed("後悔", "hòuhuǐ", "ㄏㄡˋ ㄏㄨㄟˇ", "動", "Hối hận", "不後悔。", "勇敢跨出第一步就不會後悔。", "Dũng cảm bước đi đầu tiên sẽ không hối hận."),
+            Seed("滿足", "mǎnzú", "ㄇㄢˇ ㄗㄨˊ", "動・形", "Hài lòng / Thỏa mãn", "感到滿足。", "這頓晚餐讓我非常滿足。", "Bữa tối này khiến tôi vô cùng hài lòng."),
+            Seed("滿意", "mǎnyì", "ㄇㄢˇ ㄧˋ", "形", "Hài lòng (đánh giá dịch vụ)", "非常滿意。", "客人對飯店的服務很滿意。", "Khách rất hài lòng với dịch vụ khách sạn."),
+            Seed("失望", "shīwàng", "ㄕ ㄨㄤˋ", "形", "Thất vọng", "令人失望。", "這部電影沒有想像中好看，有點失望。", "Bộ phim không hay như tưởng, hơi thất vọng."),
+            Seed("佩服", "pèifú", "ㄆㄟˋ ㄈㄨˊ", "動", "Khâm phục / Ngưỡng mộ", "非常佩服。", "我很佩服他自學三種語言。", "Tôi rất khâm phục cậu ấy tự học 3 ngoại ngữ."),
+            Seed("驕傲", "jiāo'ào", "ㄐㄧㄠ ㄠˋ", "形", "Tự hào / Kiêu ngạo", "視語境可褒可貶。", "爸媽為你的成績感到驕傲。", "Bố mẹ tự hào về thành tích của con."),
+            Seed("羨慕", "xiànmù", "ㄒㄧㄢˋ ㄇㄨˋ", "動", "Ghen tị tích cực / Ngưỡng mộ", "好羨慕你！", "我真羨慕你可以去環島旅行。", "Thật ngưỡng mộ bạn được đi du lịch vòng quanh đảo."),
+            Seed("嫉妒", "jídù", "ㄐㄧˊ ㄉㄨˋ", "動", "Đố kỵ (nghĩa tiêu cực)", "別嫉妒別人。", "成功的背後都是努力，不該只會嫉妒。", "Sau thành công là nỗ lực, không nên đố kỵ."),
+            Seed("勇敢", "yǒnggǎn", "ㄩㄥˇ ㄍㄢˇ", "形", "Dũng cảm", "勇敢開口。", "學外語最重要是勇敢不怕犯錯。", "Học ngoại ngữ quan trọng nhất là dũng cảm."),
+            Seed("積極", "jījí", "ㄐㄧ ㄐㄧˊ", "形", "Tích cực / Chủ động", "態度積極。", "他積極參加每一次語言交換。", "Anh ấy tích cực tham gia mỗi buổi trao đổi ngôn ngữ."),
+            Seed("消極", "xiāojí", "ㄒㄧㄠ ㄐㄧˊ", "形", "Tiêu cực / Thụ động", "別太消極。", "遇到挫折時不要一直抱持消極想法。", "Gặp trở ngại đừng giữ suy nghĩ tiêu cực mãi."),
+            Seed("仔細", "zǐxì", "ㄗˇ ㄒㄧˋ", "形・副", "Kỹ lưỡng / Cẩn thận", "仔細檢查。", "交卷前記得再仔細檢查一次。", "Trước khi nộp bài nhớ kiểm tra kỹ lại."),
+            Seed("馬虎", "mǎhu", "ㄇㄚˇ ㄏㄨ", "形", "Qua loa / Cẩu thả", "不能馬虎。", "簽合約千萬不能太馬虎。", "Ký hợp đồng tuyệt đối không được qua loa."),
+            Seed("嚴格", "yángé", "ㄧㄢˊ ㄍㄜˊ", "形", "Nghiêm khắc", "要求嚴格。", "老師對發音要求非常嚴格。", "Giáo viên yêu cầu phát âm rất nghiêm khắc."),
+            Seed("寬鬆", "kuānsōng", "ㄎㄨㄢ ㄙㄨㄥ", "形", "Thoải mái / Rộng rãi", "穿著寬鬆。", "夏天的衣服越寬鬆越透氣。", "Quần áo mùa hè càng rộng càng thoáng."),
+            Seed("順利", "shùnlì", "ㄕㄨㄣˋ ㄌㄧˋ", "形", "Thuận lợi / Suôn sẻ", "一切順利。", "祝你面試和工作都一切順利！", "Chúc bạn phỏng vấn và công việc thuận lợi!"),
+            Seed("穩定", "wěndìng", "ㄨㄣˇ ㄉㄧㄥˋ", "形", "Ổn định", "收入穩定。", "他希望找到一份穩定的工作。", "Anh ấy muốn tìm một công việc ổn định."),
+            Seed("複雜", "fùzá", "ㄈㄨˋ ㄗㄚˊ", "形", "Phức tạp", "反義詞：簡單。", "這個手續比我想像中複雜很多。", "Thủ tục này phức tạp hơn tôi nghĩ nhiều."),
+            Seed("正常", "zhèngcháng", "ㄓㄥˋ ㄔㄤˊ", "形", "Bình thường", "一切正常。", "機器檢查過了，一切都很正常。", "Máy kiểm tra rồi, mọi thứ đều bình thường."),
+            Seed("豐富", "fēngfù", "ㄈㄥ ㄈㄨˋ", "形", "Phong phú", "經驗豐富。", "台灣夜市的美食種類非常豐富。", "Món ăn ở chợ đêm Đài Loan rất phong phú."),
+            Seed("足夠", "zúgòu", "ㄗㄨˊ ㄍㄡˋ", "形・動", "Đầy đủ / Đủ", "時間足夠。", "每天睡八小時精神才足夠。", "Mỗi ngày ngủ 8 tiếng tinh thần mới đủ."),
+            Seed("節省", "jiéshěng", "ㄐㄧㄝˊ ㄕㄥˇ", "動", "Tiết kiệm", "節省時間／金錢。", "搭捷運可以節省不少通勤時間。", "Đi MRT tiết kiệm được nhiều thời gian."),
+            Seed("浪費", "làngfèi", "ㄌㄤˋ ㄈㄟˋ", "動", "Lãng phí", "別浪費食物。", "打包剩菜就不會浪費食物。", "Đóng gói thức ăn thừa sẽ không lãng phí."),
+            Seed("提供", "tígōng", "ㄊㄧˊ ㄍㄨㄥ", "動", "Cung cấp", "提供服務。", "旅館有提供免費早餐和接送。", "Khách sạn có cung cấp bữa sáng và xe đưa đón."),
+            Seed("申請", "shēnqǐng", "ㄕㄣ ㄑㄧㄥˇ", "動", "Nộp đơn xin", "申請簽證。", "請提早一個月申請居留證。", "Hãy nộp đơn gia hạn thẻ cư trú sớm 1 tháng."),
+            Seed("取消", "qǔxiāo", "ㄑㄩˇ ㄒㄧㄠ", "動", "Hủy bỏ", "取消訂單。", "颱風天航班可能會取消。", "Ngày bão chuyến bay có thể bị hủy."),
+            Seed("延期", "yánqī", "ㄧㄢˊ ㄑㄧˊ", "動", "Hoãn lại / Gia hạn", "比賽延期。", "因為豪雨，戶外活動決定延期。", "Vì mưa lớn, hoạt động ngoài trời phải hoãn."),
+            Seed("提前", "tíqián", "ㄊㄧˊ ㄑㄧㄢˊ", "動", "Làm trước / Sớm hơn", "提前準備。", "我們提前十分鐘到達會議室。", "Chúng tôi đến phòng họp sớm 10 phút."),
+            Seed("遲早", "chízǎo", "ㄔˊ ㄗㄠˇ", "副", "Sớm muộn gì cũng", "遲早會成功。", "持續學習遲早會說出一口流利中文。", "Kiên trì học sớm muộn sẽ nói lưu loát."),
+            Seed("漸漸", "jiànjiàn", "ㄐㄧㄢˋ ㄐㄧㄢˋ", "副", "Dần dần", "漸漸習慣。", "我已經漸漸適應台灣的濕熱夏天。", "Tôi đã dần quen mùa hè nóng ẩm Đài Loan."),
+            Seed("依然", "yīrán", "ㄧ ㄖㄢˊ", "副", "Vẫn như cũ / Vẫn", "依然保持。", "過了五年，這裡依然很熱鬧。", "Qua 5 năm, ở đây vẫn rất nhộn nhịp."),
+            Seed("甚至", "shènzhì", "ㄕㄣˋ ㄓˋ", "副・連", "Thậm chí", "強調極端例子。", "他不只愛喝珍奶，甚至學會自己煮。", "Cậu ấy không chỉ mê trà sữa mà còn tự nấu."),
+            Seed("否則", "fǒuzé", "ㄈㄡˇ ㄗㄜˊ", "連", "Nếu không thì", "口語多說「不然」。", "出門要帶傘，否則淋濕會感冒。", "Ra ngoài mang ô, không thì ướt sẽ cảm."),
+            Seed("既然", "jìrán", "ㄐㄧˋ ㄖㄢˊ", "連", "Đã... thì... (lý do hiển nhiên)", "既然⋯⋯就⋯⋯。", "既然都來了，就多待幾天吧。", "Đã đến đây rồi thì ở lại thêm vài ngày nhé."),
+            Seed("原本", "yuánběn", "ㄩㄢˊ ㄅㄣˇ", "副・形", "Ban đầu / Vốn dĩ", "原本的計畫。", "我原本以為他已經回國了。", "Tôi vốn tưởng anh ấy đã về nước rồi."),
+            Seed("竟然", "jìngrán", "ㄐㄧㄥˋ ㄖㄢˊ", "副", "Không ngờ lại", "表達驚訝。", "他學半年竟然就能看懂中文報紙。", "Cậu ấy học nửa năm mà không ngờ đọc được báo."),
+            Seed("幸好", "xìnghǎo", "ㄒㄧㄥˋ ㄏㄠˇ", "副", "May quá / May mà", "口語也說「好險」。", "幸好我早點出門，才沒錯過公車。", "May mà ra sớm nên không lỡ xe buýt."),
+            Seed("至少", "zhìshǎo", "ㄓˋ ㄕㄠˇ", "副", "Ít nhất", "反義詞：最多。", "每天至少背十五個新單字。", "Mỗi ngày ít nhất thuộc 15 từ mới."),
+            Seed("最多", "zuìduō", "ㄗㄨㄟˋ ㄉㄨㄛ", "副", "Nhiều nhất / Tối đa", "最多五個人。", "這間教室最多可以坐三十人。", "Phòng học này tối đa ngồi được 30 người."),
+            Seed("順便", "shùnbiàn", "ㄕㄨㄣˋ ㄅㄧㄢˋ", "副", "Nhân tiện / Tiện thể", "順便幫我買。", "你去超商時，能順便買瓶水嗎？", "Lúc ra cửa hàng tiện thể mua chai nước nhé?"),
+            Seed("直接", "zhíjiē", "ㄓˊ ㄐㄧㄝ", "副・形", "Trực tiếp", "直接問他。", "有問題你可以直接傳訊息給我。", "Có thắc mắc cứ nhắn trực tiếp cho tôi."),
+            Seed("尊重", "zūnzhòng", "ㄗㄨㄣ ㄓㄨㄥˋ", "動・名", "Tôn trọng", "互相尊重。", "尊重每個國家的文化差異很重要。", "Tôn trọng khác biệt văn hóa là điều quan trọng."),
+            Seed("責任", "zérèn", "ㄗㄜˊ ㄖㄣˋ", "名", "Trách nhiệm", "負責任。", "這件事每個人都有責任。", "Việc này ai cũng có trách nhiệm."),
+            Seed("規則", "guīzé", "ㄍㄨㄟ ㄗㄜˊ", "名", "Quy tắc / Luật chơi", "遊戲規則。", "先看完比賽規則再開始。", "Xem xong luật chơi rồi hãy bắt đầu."),
+            Seed("態度", "tàidù", "ㄊㄞˋ ㄉㄨˋ", "名", "Thái độ", "服務態度。", "店員親切的態度讓人很舒服。", "Thái độ thân thiện của nhân viên rất dễ chịu."),
+            Seed("能力", "nénglì", "ㄋㄥˊ ㄌㄧˋ", "名", "Năng lực / Khả năng", "溝通能力。", "多開口練習能提升口說能力。", "Nói nhiều giúp nâng cao khả năng giao tiếp."),
+            Seed("特色", "tèsè", "ㄊㄜˋ ㄙㄜˋ", "名", "Đặc sắc / Nét đặc trưng", "地方特色。", "這家小店充滿越南文化特色。", "Quán nhỏ này đậm nét văn hóa Việt Nam."),
+            Seed("印象", "yìnxiàng", "ㄧㄣˋ ㄒㄧㄤˋ", "名", "Ấn tượng", "留下好印象。", "台北捷運乾淨安靜，讓我印象深刻。", "MRT Đài Bắc sạch sẽ khiến tôi rất ấn tượng.")
+        )
+    )
+
+    val b2Words: List<VocabItem> = buildItems(
+        TocflLevel.B2, "vb_b2", listOf(
+            Seed("評估", "pínggū", "ㄆㄧㄥˊ ㄍㄨ", "動・名", "Đánh giá / Thẩm định", "效益評估。", "公司正評估是否擴大海外業務。", "Công ty đang đánh giá mở rộng kinh doanh."),
+            Seed("協調", "xiétiáo", "ㄒㄧㄝˊ ㄊㄧㄠˊ", "動", "Điều phối / Phối hợp", "跨部門協調。", "主管負責協調兩個團隊的進度。", "Quản lý phụ trách điều phối tiến độ hai nhóm."),
+            Seed("效率", "xiàolǜ", "ㄒㄧㄠˋ ㄌㄩˋ", "名", "Hiệu suất", "提升效率。", "清晰的流程能大幅提高工作效率。", "Quy trình rõ ràng giúp tăng hiệu suất."),
+            Seed("成果", "chéngguǒ", "ㄔㄥˊ ㄍㄨㄛˇ", "名", "Thành quả / Kết quả", "展示成果。", "這份報告整理了團隊一年的成果。", "Báo cáo này tổng kết thành quả cả năm."),
+            Seed("趨勢", "qūshì", "ㄑㄩ ㄕˋ", "名", "Xu hướng", "未來趨勢。", "無現金支付是不可阻擋的趨勢。", "Thanh toán không tiền mặt là xu hướng tất yếu."),
+            Seed("競爭力", "jìngzhēnglì", "ㄐㄧㄥˋ ㄓㄥ ㄌㄧˋ", "名", "Năng lực cạnh tranh", "國際競爭力。", "掌握雙語能強化職場競爭力。", "Biết song ngữ giúp tăng sức cạnh tranh."),
+            Seed("關鍵", "guānjiàn", "ㄍㄨㄢ ㄐㄧㄢˋ", "名・形", "Then chốt / Chìa khóa", "關鍵因素。", "時間管理是考試準備的關鍵。", "Quản lý thời gian là chìa khóa ôn thi."),
+            Seed("策略", "cèlüè", "ㄘㄜˋ ㄌㄩㄝˋ", "名", "Chiến lược", "行銷策略。", "我們必須重新檢視品牌策略。", "Chúng ta cần xem lại chiến lược thương hiệu."),
+            Seed("核心", "héxīn", "ㄏㄜˊ ㄒㄧㄣ", "名・形", "Cốt lõi", "核心價值。", "品質與誠信是企業的核心價值。", "Chất lượng và uy tín là giá trị cốt lõi."),
+            Seed("突破", "tūpò", "ㄊㄨˊ ㄆㄛˋ", "動・名", "Đột phá / Vượt qua giới hạn", "自我突破。", "她今年業績再次取得重大突破。", "Năm nay doanh số của cô ấy lại đột phá."),
+            Seed("調整", "tiáozhěng", "ㄊㄧㄠˊ ㄓㄥˇ", "動・名", "Điều chỉnh", "調整心態。", "依市場回饋隨時調整產品內容。", "Điều chỉnh sản phẩm theo phản hồi thị trường."),
+            Seed("執行", "zhíxíng", "ㄓˊ ㄒㄧㄥˊ", "動", "Thực thi / Triển khai", "執行計畫。", "這項方案將從下月起正式執行。", "Phương án sẽ chính thức triển khai tháng sau."),
+            Seed("維持", "wéichí", "ㄨㄟˊ ㄔˊ", "動", "Duy trì", "維持穩定。", "長跑最重要的是維持穩定的節奏。", "Chạy đường dài quan trọng là duy trì nhịp độ."),
+            Seed("促進", "cùjìn", "ㄘㄨˋ ㄐㄧㄣˋ", "動", "Thúc đẩy", "促進交流。", "文化節能促進各族群之間的了解。", "Lễ hội văn hóa thúc đẩy sự thấu hiểu."),
+            Seed("改善", "gǎishàn", "ㄍㄞˇ ㄕㄢˋ", "動", "Cải thiện", "改善環境。", "捷運延伸線大幅改善了交通狀況。", "Tuyến MRT mở rộng cải thiện giao thông rõ rệt."),
+            Seed("推動", "tuīdòng", "ㄊㄨㄟ ㄉㄨㄥˋ", "動", "Đẩy mạnh / Thúc đẩy", "推動改革。", "政府持續推動雙語教育政策。", "Chính phủ tiếp tục thúc đẩy chính sách song ngữ."),
+            Seed("發揮", "fāhuī", "ㄈㄚ ㄏㄨㄟ", "動", "Phát huy", "發揮實力。", "保持冷靜才能在考場發揮實力。", "Giữ bình tĩnh mới phát huy hết thực lực."),
+            Seed("面臨", "miànlín", "ㄇㄧㄢˋ ㄌㄧㄣˊ", "動", "Đối mặt với", "面臨挑戰。", "許多傳統產業正面臨轉型考驗。", "Nhiều ngành truyền thống đối mặt chuyển đổi."),
+            Seed("克服", "kèfú", "ㄎㄜˋ ㄈㄨˊ", "動", "Vượt qua / Khắc phục", "克服困難。", "透過反覆訓練她終於克服舞台恐懼。", "Nhờ luyện tập cô vượt qua nỗi sợ sân khấu."),
+            Seed("貢獻", "gòngxiàn", "ㄍㄨㄥˋ ㄒㄧㄢˋ", "動・名", "Đóng góp / Cống hiến", "做出貢獻。", "志工對社區發展有極大貢獻。", "Tình nguyện viên đóng góp lớn cho cộng đồng."),
+            Seed("比例", "bǐlì", "ㄅㄧˇ ㄌㄧˋ", "名", "Tỷ lệ", "比例上升。", "使用行動支付的年輕人比例逐年增加。", "Tỷ lệ người trẻ dùng thanh toán di động tăng."),
+            Seed("數據", "shùjù", "ㄕㄨˋ ㄐㄩˋ", "名", "Số liệu / Dữ liệu", "統計數據。", "分析結果應建立在客觀數據上。", "Phân tích cần dựa trên số liệu khách quan."),
+            Seed("調查", "diàochá", "ㄉㄧㄠˋ ㄔㄚˊ", "動・名", "Điều tra / Khảo sát", "問卷調查。", "根據最新調查，九成民眾支持減塑。", "Theo khảo sát mới nhất, 90% ủng hộ giảm nhựa."),
+            Seed("現象", "xiànxiàng", "ㄒㄧㄢˋ ㄒㄧㄤˋ", "名", "Hiện tượng", "社會現象。", "晚婚已成為當代常見的社會現象。", "Kết hôn muộn là hiện tượng xã hội phổ biến."),
+            Seed("背景", "bèijǐng", "ㄅㄟˋ ㄐㄧㄥˇ", "名", "Bối cảnh / Xuất thân", "文化背景。", "不同背景的人會帶來多元視角。", "Người khác bối cảnh mang đến góc nhìn đa dạng."),
+            Seed("觀點", "guāndiǎn", "ㄍㄨㄢ ㄉㄧㄢˇ", "名", "Quan điểm", "提出觀點。", "我非常認同你在文章裡的觀點。", "Tôi rất đồng tình với quan điểm của bạn."),
+            Seed("立場", "lìchǎng", "ㄌㄧˋ ㄔㄤˇ", "名", "Lập trường", "站在對方立場。", "討論議題時應先試著理解對方立場。", "Nên thử hiểu lập trường đối phương trước."),
+            Seed("範圍", "fànwéi", "ㄈㄢˋ ㄨㄟˊ", "名", "Phạm vi", "考試範圍。", "請先確認本次期末考的範圍。", "Hãy xác nhận phạm vi thi cuối kỳ này."),
+            Seed("條件", "tiáojiàn", "ㄊㄧㄠˊ ㄐㄧㄢˋ", "名", "Điều kiện", "申請條件。", "他符合這份獎學金的所有條件。", "Anh ấy đủ mọi điều kiện học bổng."),
+            Seed("資格", "zīgé", "ㄗ ㄍㄜˊ", "名", "Tư cách / Điều kiện đủ", "取得資格。", "通過測驗後即取得正式錄取資格。", "Đỗ kỳ thi sẽ có tư cách trúng tuyển chính thức."),
+            Seed("原則", "yuánzé", "ㄩㄢˊ ㄗㄜˊ", "名", "Nguyên tắc", "堅持原則。", "公平公開是評選的基本原則。", "Công bằng công khai là nguyên tắc cơ bản."),
+            Seed("標準", "biāozhǔn", "ㄅㄧㄠ ㄓㄨㄣˇ", "名・形", "Tiêu chuẩn", "及格標準。", "這次測驗的及格標準是七十分。", "Mức đạt của kỳ thi lần này là 70 điểm."),
+            Seed("權利", "quánlì", "ㄑㄩㄢˊ ㄌㄧˋ", "名", "Quyền lợi", "維護權利。", "勞工應了解自身的法定權利。", "Người lao động cần hiểu quyền lợi hợp pháp."),
+            Seed("義務", "yìwù", "ㄧˋ ㄨˋ", "名", "Nghĩa vụ", "權利與義務。", "公民享有權利同時也負有納稅義務。", "Công dân có quyền lợi đồng thời có nghĩa vụ."),
+            Seed("保護", "bǎohù", "ㄅㄠˇ ㄏㄨˋ", "動", "Bảo vệ", "保護環境。", "我們每個人都應共同保護海洋生態。", "Ai cũng nên chung tay bảo vệ đại dương."),
+            Seed("污染", "wūrǎn", "ㄨ ㄖㄢˇ", "動・名", "Ô nhiễm", "空氣污染。", "減少廢氣排放才能降低空氣污染。", "Giảm khí thải mới giảm ô nhiễm không khí."),
+            Seed("資源", "zīyuán", "ㄗ ㄩㄢˊ", "名", "Tài nguyên / Nguồn lực", "自然資源。", "合理分配教育資源是重要課題。", "Phân bổ hợp lý nguồn lực giáo dục rất quan trọng."),
+            Seed("節約", "jiéyuē", "ㄐㄧㄝˊ ㄩㄝ", "動", "Tiết kiệm (tài nguyên)", "節約能源。", "隨手關燈是最簡單的節約方法。", "Tắt đèn khi không dùng là cách tiết kiệm đơn giản."),
+            Seed("創新", "chuàngxīn", "ㄔㄨㄤˋ ㄒㄧㄣ", "動・名", "Đổi mới sáng tạo", "創新思維。", "企業必須持續創新才能維持優勢。", "Doanh nghiệp phải luôn sáng tạo."),
+            Seed("專業", "zhuānyè", "ㄓㄨㄢ ㄧㄝˋ", "名・形", "Chuyên nghiệp / Chuyên môn", "專業領域。", "她在建築設計領域非常專業。", "Cô ấy rất chuyên nghiệp trong kiến trúc."),
+            Seed("累積", "lěijī", "ㄌㄟˇ ㄐㄧ", "動", "Tích lũy", "累積詞彙。", "學語言沒有捷徑，全靠日常累積。", "Học ngoại ngữ nhờ tích lũy từng ngày."),
+            Seed("基礎", "jīchǔ", "ㄐㄧ ㄔㄨˇ", "名", "Nền tảng / Cơ bản", "打好基礎。", "基礎文法扎實，高階學習才輕鬆。", "Ngữ pháp nền vững thì học nâng cao dễ hơn."),
+            Seed("邏輯", "luójí", "ㄌㄨㄛˊ ㄐㄧˊ", "名", "Logic", "邏輯清晰。", "這篇文章的論證邏輯非常清楚。", "Logic lập luận của bài này rất rõ ràng."),
+            Seed("說服", "shuōfú", "ㄕㄨㄛ ㄈㄨˊ", "動", "Thuyết phục", "成功說服。", "他用詳細數據說服了全體主管。", "Anh ấy dùng số liệu thuyết phục các sếp."),
+            Seed("表達", "biǎodá", "ㄅㄧㄠˇ ㄉㄚˊ", "動", "Diễn đạt / Bày tỏ", "清楚表達。", "練習寫作可以讓表達更有條理。", "Luyện viết giúp diễn đạt mạch lạc hơn."),
+            Seed("溝通", "gōutōng", "ㄍㄡ ㄊㄨㄥ", "動", "Giao tiếp", "有效溝通。", "跨國團隊最重視即時有效的溝通。", "Nhóm đa quốc gia đề cao giao tiếp hiệu quả."),
+            Seed("誤導", "wùdǎo", "ㄨˋ ㄉㄠˇ", "動", "Dẫn dắt sai lệch", "誤導觀眾。", "誇張的標題容易誤導讀者判斷。", "Tiêu đề phóng đại dễ gây hiểu sai."),
+            Seed("驗證", "yànzhèng", "ㄧㄢˋ ㄓㄥˋ", "動", "Xác minh / Kiểm chứng", "雙重驗證。", "登入銀行帳戶需要輸入驗證碼。", "Đăng nhập ngân hàng cần mã xác minh."),
+            Seed("普及", "pǔjí", "ㄆㄨˇ ㄐㄧˊ", "形・動", "Phổ cập / Phổ biến", "越來越普及。", "電動車在台灣街頭越來越普及。", "Xe điện ở Đài Loan ngày càng phổ biến."),
+            Seed("逐漸", "zhújiàn", "ㄓㄨˊ ㄐㄧㄢˋ", "副", "Dần dần (văn viết)", "逐漸適應。", "天氣逐漸轉涼，記得添購外套。", "Trời dần se lạnh, nhớ sắm áo khoác."),
+            Seed("明顯", "míngxiǎn", "ㄇㄧㄥˊ ㄒㄧㄢˇ", "形", "Rõ rệt", "進步明顯。", "這學期你的聽力進步非常明顯。", "Học kỳ này kỹ năng nghe tiến bộ rõ rệt."),
+            Seed("確實", "quèshí", "ㄑㄩㄝˋ ㄕˊ", "副・形", "Thực sự / Quả thực", "確實如此。", "這項措施確實減少了排隊時間。", "Biện pháp này quả thực giảm thời gian xếp hàng."),
+            Seed("彷彿", "fǎngfú", "ㄈㄤˇ ㄈㄨˊ", "副・動", "Tựa như / Dường như", "彷彿置身歐洲。", "走在山林間彷彿時間都靜止了。", "Đi giữa rừng núi dường như thời gian ngừng trôi."),
+            Seed("否則", "fǒuzé", "ㄈㄡˇ ㄗㄜˊ", "連", "Nếu không thì", "書面連詞。", "必須定期備份資料，否則容易遺失。", "Cần sao lưu định kỳ, nếu không dễ mất dữ liệu."),
+            Seed("固然", "gùrán", "ㄍㄨˋ ㄖㄢˊ", "連", "Tuy rằng / Dĩ nhiên", "固然⋯⋯但是。", "薪資固然重要，但工作氛圍也關鍵。", "Lương dĩ nhiên quan trọng nhưng môi trường cũng vậy.")
+        )
+    )
+}
